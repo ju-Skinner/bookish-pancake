@@ -65,3 +65,4 @@ gem "faraday", "~> 2.14"
 
 gem "dotenv-rails", "~> 3.2"
 
+gem "geocoder", "~> 1.8"
