@@ -6,11 +6,13 @@ class WeatherController < ApplicationController
     zip = params[:id]
     cache_key = weather_cache_key(zip)
 
+    @cached = Rails.cache.exist?(cache_key)
     @result = Rails.cache.read(cache_key)
 
     unless @result
       @result = weather_service.call(zip)
       Rails.cache.write(cache_key, @result, expires_in: 30.minutes)
+      @cached = false
     end
   end
 
@@ -18,18 +20,8 @@ class WeatherController < ApplicationController
     address_query = params[:address]
     address_result = AddressService.call(address: address_query)
 
-    Rails.logger.info "#### WeatherController#create - address_result: #{address_result.inspect}" if Rails.env.development?
-
     if address_result[:valid]
       zip = address_result[:zip]
-      cache_key = weather_cache_key(zip)
-
-      # Cache only weather data by zip (shared across users)
-      unless Rails.cache.exist?(cache_key)
-        @result = weather_service.call(zip)
-        Rails.cache.write(cache_key, @result, expires_in: 30.minutes)
-      end
-
       redirect_to weather_path(zip)
     else
       flash[:alert] = "Address validation failed: #{address_result[:message]}"
