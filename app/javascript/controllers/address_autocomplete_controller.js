@@ -5,14 +5,15 @@ export default class extends Controller {
   static targets = ["input", "suggestions"];
 
   connect() {
+
+    // This is a code smell since I am exposiing the API Key in the markup.
     this.apiKey = document.querySelector('meta[name="geoapify-key"]').content;
     this.apiURL = document.querySelector('meta[name="geoapify-autocomplete-url"]').content;
-    this.filter = "countrycode:us"
+    this.filter = "countrycode:us" // Restrict to only US Addresses.
     this.timeout = null;
   }
 
   search() {
-    console.log('Searching');
     clearTimeout(this.timeout);
 
     this.timeout = setTimeout(() => {
@@ -42,6 +43,7 @@ export default class extends Controller {
       item.textContent = feature.properties.formatted;
 
       item.addEventListener("click", () => {
+        // This is the complete address provided from Geoapify. Specific should be abstracted so it's not dependent on specify data model
         this.inputTarget.value = feature.properties.formatted;
         this.suggestionsTarget.innerHTML = "";
       });
