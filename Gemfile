@@ -49,7 +49,6 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
-  gem "rspec-rails", "~> 8.0"
 end
 
 group :test do
@@ -57,6 +56,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem "rspec-rails", "~> 8.0"
+  gem "rails-controller-testing"
   gem "webmock", "~> 3.26"
   gem "simplecov", require: false
 end
