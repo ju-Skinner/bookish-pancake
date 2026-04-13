@@ -1,0 +1,15 @@
+<h1>Weather Forecast</h1>
+
+<% if flash[:alert] %>
+  <div class="alert alert-danger">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<%= form_with url: weather_index_path, method: :post, local: true do |form| %>
+  <%= form.label :address, "Enter Address:" %>
+  <%= form.text_field :address, required: true, id: "address_field", placeholder: "e.g., 123 Main St, City, State", value: "5795 Fall Creek Dr, Haltom City, TX 76137", width: "200px" %>
+  <%= form.submit "Get Weather", id: "submit_button" %>
+<% end %>
+
+

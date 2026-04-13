@@ -1,0 +1,28 @@
+<h1>Weather Forecast for <%= @result.zip %></h1>
+
+<div class="current-weather">
+  <h3>
+  <% if @cached %>
+    <span style="color: green;">Cached</span>
+  <% else %>
+    <span style="color: blue;">Live Data</span>
+  <% end %>
+  </h3>
+
+  <h2>Current Weather</h2>
+
+
+  <p>Temperature: <%= @result.current_temp_f %>°F / <%= @result.current_temp_c %>°C</p>
+</div>
+
+<div class="forecast">
+  <h2>5-Day Forecast</h2>
+  <% @result.forecasts.each do |forecast| %>
+    <div class="forecast-day">
+      <h3><%= forecast.date %></h3>
+      <p> <%= forecast.temp_range %></p>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "Search Another Location", root_path %>
